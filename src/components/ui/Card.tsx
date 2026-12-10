@@ -1,8 +1,20 @@
 import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "./cn";
 
-export function Card({ className, ...rest }: HTMLAttributes<HTMLDivElement>) {
-  return <div className={cn("rounded-card border border-line bg-surface p-4 shadow-card sm:p-5", className)} {...rest} />;
+/**
+ * Default surface/border are applied only when the caller does not pass its own
+ * background or border colour (there is no tailwind-merge, so conflicting
+ * utilities would otherwise be resolved by stylesheet order, not by intent).
+ */
+export function Card({ className = "", ...rest }: HTMLAttributes<HTMLDivElement>) {
+  const hasBg = /(^|\s)bg-/.test(className);
+  const hasBorderColor = /(^|\s)border-(?!0\b)[a-z]/.test(className);
+  return (
+    <div
+      className={cn("rounded-card border p-4 shadow-card sm:p-5", !hasBg && "bg-surface", !hasBorderColor && "border-line", className)}
+      {...rest}
+    />
+  );
 }
 
 export function CardHeader({

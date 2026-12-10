@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import type { Role } from "@/lib/contracts/types";
-import { useCurrentMember } from "@/lib/session/session";
+import { MeProvider, useCurrentMember } from "@/lib/session/session";
 import { PageSkeleton } from "@/components/ui";
 import { AppShell } from "./AppShell";
 
@@ -31,5 +31,9 @@ export function AppFrame({ role, children }: { role?: Role; children: ReactNode 
       </div>
     );
   }
-  return <AppShell member={me.member}>{children}</AppShell>;
+  return (
+    <MeProvider member={me.member}>
+      <AppShell member={me.member}>{children}</AppShell>
+    </MeProvider>
+  );
 }

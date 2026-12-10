@@ -16,7 +16,14 @@ export function EmptyState({
   className?: string;
 }) {
   return (
-    <div className={cn("flex flex-col items-center gap-2 rounded-card border border-dashed border-line bg-white/60 px-6 py-10 text-center", className)}>
+    <div
+      className={cn(
+        "flex flex-col items-center gap-2 rounded-card px-6 py-10 text-center",
+        !/(^|\s)border-0\b/.test(className ?? "") && "border border-dashed border-line",
+        !/(^|\s)bg-/.test(className ?? "") && "bg-white/60",
+        className,
+      )}
+    >
       <span aria-hidden className="text-4xl">
         {icon}
       </span>

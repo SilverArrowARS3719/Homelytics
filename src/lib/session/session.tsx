@@ -70,9 +70,16 @@ export function useCurrentMember(): CurrentMemberState {
   return { status: "ready", member, members: q.data };
 }
 
+const MeContext = createContext<Member | null>(null);
+
+/** Provided by <AppFrame> once the signed-in member is resolved. */
+export function MeProvider({ member, children }: { member: Member; children: ReactNode }) {
+  return <MeContext.Provider value={member}>{children}</MeContext.Provider>;
+}
+
 /** For pages rendered inside <AppFrame>: the signed-in member (never null there). */
 export function useMe(): Member {
-  const me = useCurrentMember();
-  if (me.status !== "ready") throw new Error("useMe must be used inside <AppFrame> (signed-in area)");
-  return me.member;
+  const m = useContext(MeContext);
+  if (!m) throw new Error("useMe must be used inside <AppFrame> (signed-in area)");
+  return m;
 }
