@@ -1,0 +1,21 @@
+"use client";
+
+import { useState } from "react";
+import { Card, PageHeading } from "../_components/shell";
+
+const kids = [{ name: "Maya", avatar: "🧒", color: "bg-[#e7f2df]", points: 85, done: 4, next: "Help set the table" }, { name: "Leo", avatar: "🧑🏽‍🦱", color: "bg-[#fff0d0]", points: 60, done: 3, next: "Water the plants" }];
+const messages = ["You showed up and gave it a go. That matters!", "One small step can make a big difference at home.", "Your effort is something to feel proud of."];
+
+export default function CompanionPage() {
+  const [selected, setSelected] = useState(0);
+  const [messageIndex, setMessageIndex] = useState(0);
+  const child = kids[selected];
+  return <>
+    <PageHeading eyebrow="A little encouragement" title="Your companion" description="A friendly sidekick to celebrate effort and keep the next step feeling manageable." action={<label className="flex items-center gap-2 rounded-control border border-line bg-white px-3 py-2 text-sm font-bold">For <select value={selected} onChange={(e)=>setSelected(Number(e.target.value))} className="bg-transparent text-forest-800 outline-none">{kids.map((kid,i)=><option key={kid.name} value={i}>{kid.name}</option>)}</select></label>} />
+    <div className="grid gap-5 lg:grid-cols-[1.1fr_.9fr]">
+      <Card className="relative flex min-h-[410px] flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#f3f9ec] to-[#fff5dc] text-center"><span className="absolute left-[12%] top-[15%] text-2xl text-sun-500">✦</span><span className="absolute right-[15%] top-[25%] text-lg text-forest-500">✿</span><span className="absolute bottom-[20%] left-[19%] text-xl text-sun-600">✧</span><div className={`relative grid size-48 place-items-center rounded-[42%] ${child.color} text-8xl shadow-[inset_0_-10px_20px_rgba(31,61,34,.06)]`}><span>{selected === 0 ? "🦊" : "🐻"}</span><span className="absolute -right-2 top-7 grid size-10 place-items-center rounded-full bg-white text-xl shadow-card">💚</span></div><h2 className="mt-5 font-display text-2xl font-extrabold">Meet {selected === 0 ? "Fern" : "Clover"}</h2><p className="mt-2 max-w-sm text-sm leading-6 text-ink-muted">{messages[messageIndex]}</p><button onClick={()=>setMessageIndex((messageIndex+1)%messages.length)} className="mt-5 rounded-full bg-forest-900 px-5 py-2.5 text-sm font-bold text-white hover:bg-forest-800">A little more encouragement</button></Card>
+      <div className="flex flex-col gap-5"><Card><div className="flex items-center justify-between"><div><p className="text-xs font-extrabold uppercase tracking-[.14em] text-forest-700">{child.name}’s week</p><h2 className="mt-2 font-display text-2xl font-extrabold">You’re finding your rhythm</h2></div><span className="text-3xl">🌤️</span></div><div className="mt-6 grid grid-cols-2 gap-3"><div className="rounded-2xl bg-forest-50 p-4"><p className="text-2xl font-extrabold text-forest-900">{child.done}</p><p className="mt-1 text-xs text-ink-muted">helpful moments</p></div><div className="rounded-2xl bg-sun-50 p-4"><p className="text-2xl font-extrabold text-warning">{child.points}</p><p className="mt-1 text-xs text-ink-muted">points earned</p></div></div><div className="mt-5"><div className="flex justify-between text-xs font-bold"><span>Weekly family goal</span><span>4 / 6</span></div><div className="mt-2 h-2 overflow-hidden rounded-full bg-cream-200"><div className="h-full w-2/3 rounded-full bg-forest-700" /></div><p className="mt-2 text-xs text-ink-muted">There’s no rush. Every bit of help counts.</p></div></Card><Card className="flex flex-1 items-start gap-4 bg-[#fffaf0]"><span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sun-100 text-2xl">💡</span><div><p className="font-display text-lg font-extrabold">A gentle next step</p><p className="mt-1 text-sm leading-6 text-ink-muted">{child.next} when you have a moment. Ask a grown-up if you need a hand.</p><span className="mt-4 inline-flex rounded-full bg-white px-3 py-1.5 text-xs font-bold text-forest-800">Optional · no streaks or penalties</span></div></Card></div>
+    </div>
+    <p className="mt-5 text-center text-xs text-ink-muted">Companion messages are supportive suggestions. Nothing is lost if you take a break.</p>
+  </>;
+}
