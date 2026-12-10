@@ -19,12 +19,12 @@ FairNest is not merely a checklist. The product includes:
 
 Design principle: fair effort, clear expectations, constructive encouragement, and no humiliation or sibling-shaming.
 
-## 2. Agent Allocation — 20 / 40 / 40
+## 2. Agent Allocation — Claude 40 / Cursor 40 / Codex 20
 
 The planned implementation split is:
-- ChatGPT / Codex: **20%**
-- Claude Code: **40%**
-- Cursor Agent: **40%**
+- Claude Code: **40%** (main family experience and feature UI)
+- Cursor Agent: **40%** (core logic, fairness, data integrity, backend contracts)
+- ChatGPT / Codex: **20%** (supporting UI: Family Garden, companion, challenges, timeline, household rules)
 - Cursor is also the final integration and QA workspace after all three branches are combined.
 
 Percentages describe ownership of initial feature implementation, not a promise of exact token, time, or line-count equality. The project lead may rebalance tasks if an agent is blocked or the buildathon clock requires it.
@@ -35,9 +35,9 @@ All parallel work ships through GitHub. Do **not** exchange zip files, pasted fi
 
 | Agent | Branch | Approx share |
 |-------|--------|--------------|
-| ChatGPT / Codex | `work/codex` | ~20% |
-| Claude Code | `work/claude` | ~40% |
-| Cursor Agent (initial 40%) | `work/cursor` | ~40% |
+| Claude Code | `work/claude` | ~40% (main family / feature UI) |
+| Cursor Agent (core / backend) | `work/cursor` | ~40% (allocation, ledger, rewards domain, contracts) |
+| ChatGPT / Codex (supporting UI) | `work/codex` | ~20% (garden, companion, challenges, timeline, rules UI) |
 | Integration / combine | merge into `main` | after the three land |
 
 Repo: `SilverArrowARS3719/Supabase-Builder-Day-Homelytics`
@@ -50,47 +50,7 @@ Rules:
 - Never force-push shared history on `main`. Avoid rewriting another agent's branch.
 - Integration merges GitHub branches/PRs; it does not re-upload loose files.
 
-### 2.1 ChatGPT / Codex — 20%: Core logic, fairness, and data integrity
-
-**Branch:** `work/codex`
-
-Codex owns implementation of the following feature modules and their tests (module list unchanged; Cursor owns the larger supporting + product slice at 40%):
-
-1. **Fair chore allocation engine**
-   - Workload/difficulty scoring; compare effort, not only task count.
-   - Eligibility filtering based on parent-defined age/suitability settings.
-   - Rotation of recurring and undesirable chores.
-   - Respect fixed assignments and parent overrides.
-   - Deterministic tie-breaking and reproducible results.
-   - Produce understandable assignment explanations.
-
-2. **Points ledger and decision rules**
-   - Award, withhold, adjust, and deduct points through traceable events.
-   - Prevent duplicate awards for one completion.
-   - Ensure balance calculations remain consistent with ledger entries.
-   - Require a reason for point deductions and withheld points.
-   - Support optional evidence attachment references.
-
-3. **Reward and request domain logic**
-   - Child-submitted custom reward requests.
-   - Parent accept/reject decision states.
-   - Parent-defined point target after acceptance (example: 250 points).
-   - Reward redemption and approval rules.
-   - Prevent duplicate redemption and unauthorized target changes.
-
-4. **Additional chore request logic**
-   - Child requests an extra chore to earn points.
-   - Parent approves, rejects, or assigns an eligible chore.
-   - Request follows ordinary completion and points-review rules.
-
-5. **Shared backend contracts**
-   - Database schema/migrations and shared types for Codex-owned modules.
-   - Validation, data constraints, and backend interfaces.
-   - Test fixtures and unit tests for fairness, ledger, and reward logic.
-
-Codex must push real implementation, tests, setup notes (in-repo README or docs), and a GitHub handoff—not only advice or pseudocode.
-
-### 2.2 Claude Code — 40%: Main family experience and feature UI
+### 2.1 Claude Code — 40%: Main family experience and feature UI
 
 **Branch:** `work/claude`
 
@@ -128,11 +88,51 @@ Claude owns implementation of the following UI and frontend feature modules:
 
 Claude must push real implementation, run/setup instructions, component notes, and a GitHub handoff—not only mockups.
 
-### 2.3 Cursor Agent — 40%: Supporting experience, gamification, and quality-facing UI
+### 2.2 Cursor Agent — 40%: Core logic, fairness, and data integrity
 
 **Branch:** `work/cursor`
 
-Cursor Agent owns the larger supporting + product slice (40%) for the following initial implementation modules, separate from its later integration role:
+Cursor Agent owns implementation of the following feature modules and their tests (core / backend slice at 40%), separate from its later integration role:
+
+1. **Fair chore allocation engine**
+   - Workload/difficulty scoring; compare effort, not only task count.
+   - Eligibility filtering based on parent-defined age/suitability settings.
+   - Rotation of recurring and undesirable chores.
+   - Respect fixed assignments and parent overrides.
+   - Deterministic tie-breaking and reproducible results.
+   - Produce understandable assignment explanations.
+
+2. **Points ledger and decision rules**
+   - Award, withhold, adjust, and deduct points through traceable events.
+   - Prevent duplicate awards for one completion.
+   - Ensure balance calculations remain consistent with ledger entries.
+   - Require a reason for point deductions and withheld points.
+   - Support optional evidence attachment references.
+
+3. **Reward and request domain logic**
+   - Child-submitted custom reward requests.
+   - Parent accept/reject decision states.
+   - Parent-defined point target after acceptance (example: 250 points).
+   - Reward redemption and approval rules.
+   - Prevent duplicate redemption and unauthorized target changes.
+
+4. **Additional chore request logic**
+   - Child requests an extra chore to earn points.
+   - Parent approves, rejects, or assigns an eligible chore.
+   - Request follows ordinary completion and points-review rules.
+
+5. **Shared backend contracts**
+   - Database schema/migrations and shared types for Cursor-owned modules.
+   - Validation, data constraints, and backend interfaces.
+   - Test fixtures and unit tests for fairness, ledger, and reward logic.
+
+Cursor Agent must push real implementation, tests, setup notes (in-repo README or docs), and a GitHub handoff on `work/cursor`—not only advice or pseudocode—before it begins the final merge on `main`.
+
+### 2.3 ChatGPT / Codex — 20%: Supporting experience, gamification, and quality-facing UI
+
+**Branch:** `work/codex`
+
+Codex owns the supporting UI slice (20%) for the following implementation modules:
 
 1. **Family Garden**
    - Shared, non-competitive family progress visual.
@@ -159,11 +159,11 @@ Cursor Agent owns the larger supporting + product slice (40%) for the following 
 5. **Household Rules interface**
    - Parent settings UI for review requirements, chore eligibility, age suitability, extra-chore requests, and reward controls.
    - Display rules clearly to children where relevant.
-   - Coordinate with Codex's backend policy contracts and Claude's parent settings shell.
+   - Coordinate with Cursor's backend policy contracts and Claude's parent settings shell.
 
-Cursor Agent must push these assigned features, integration notes, and a GitHub handoff on `work/cursor` before it begins the final merge on `main`.
+Codex must push these assigned features, integration notes, and a GitHub handoff on `work/codex`.
 
-## 3. Cursor Final Integration and QA — After the 40% Build
+## 3. Cursor Final Integration and QA — After the Workstream Builds
 
 When Codex, Claude, and Cursor Agent finish their assigned work on their branches, the project lead combines everything in Cursor via GitHub: fetch the three workstream branches (and/or merge their PRs), then integrate on `main`.
 
@@ -491,14 +491,6 @@ Cursor must test after merging the three GitHub branches into `main`:
 
 ## 19. Final Deliverable and Handoff
 
-### Codex handoff (`work/codex`)
-- [ ] Assigned 20% feature implementation is complete or status is explicit.
-- [ ] Branch pushed; latest SHA and PR URL listed.
-- [ ] Key paths and contracts listed (from git/PR).
-- [ ] Schema/migrations/setup included in-repo.
-- [ ] Tests and results included.
-- [ ] Known issues and integration notes included (`HANDOFF.md` and/or PR body).
-
 ### Claude handoff (`work/claude`)
 - [ ] Assigned 40% UI/feature implementation is complete or status is explicit.
 - [ ] Branch pushed; latest SHA and PR URL listed.
@@ -508,7 +500,15 @@ Cursor must test after merging the three GitHub branches into `main`:
 - [ ] Known issues and integration notes included (`HANDOFF.md` and/or PR body).
 
 ### Cursor Agent handoff (`work/cursor`)
-- [ ] Assigned 40% modules are implemented or status is explicit.
+- [ ] Assigned 40% core/backend feature implementation is complete or status is explicit.
+- [ ] Branch pushed; latest SHA and PR URL listed.
+- [ ] Key paths and contracts listed (from git/PR).
+- [ ] Schema/migrations/setup included in-repo.
+- [ ] Tests and results included.
+- [ ] Known issues and integration notes included (`HANDOFF.md` and/or PR body).
+
+### Codex handoff (`work/codex`)
+- [ ] Assigned 20% supporting UI modules are implemented or status is explicit.
 - [ ] Branch pushed; latest SHA and PR URL listed.
 - [ ] Key paths and shared event/contract usage listed (from git/PR).
 - [ ] Tests and setup notes included in-repo.
