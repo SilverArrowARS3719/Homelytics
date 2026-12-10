@@ -19,12 +19,12 @@ FairNest is not merely a checklist. The product includes:
 
 Design principle: fair effort, clear expectations, constructive encouragement, and no humiliation or sibling-shaming.
 
-## 2. Agent Allocation — 40 / 40 / 20
+## 2. Agent Allocation — 20 / 40 / 40
 
 The planned implementation split is:
-- ChatGPT / Codex: **40%**
+- ChatGPT / Codex: **20%**
 - Claude Code: **40%**
-- Cursor Agent: **20%**
+- Cursor Agent: **40%**
 - Cursor is also the final integration and QA workspace after all three branches are combined.
 
 Percentages describe ownership of initial feature implementation, not a promise of exact token, time, or line-count equality. The project lead may rebalance tasks if an agent is blocked or the buildathon clock requires it.
@@ -35,9 +35,9 @@ All parallel work ships through GitHub. Do **not** exchange zip files, pasted fi
 
 | Agent | Branch | Approx share |
 |-------|--------|--------------|
-| ChatGPT / Codex | `work/codex` | ~40% |
+| ChatGPT / Codex | `work/codex` | ~20% |
 | Claude Code | `work/claude` | ~40% |
-| Cursor Agent (initial 20%) | `work/cursor` | ~20% |
+| Cursor Agent (initial 40%) | `work/cursor` | ~40% |
 | Integration / combine | merge into `main` | after the three land |
 
 Repo: `SilverArrowARS3719/Supabase-Builder-Day-Homelytics`
@@ -50,11 +50,11 @@ Rules:
 - Never force-push shared history on `main`. Avoid rewriting another agent's branch.
 - Integration merges GitHub branches/PRs; it does not re-upload loose files.
 
-### 2.1 ChatGPT / Codex — 40%: Core logic, fairness, and data integrity
+### 2.1 ChatGPT / Codex — 20%: Core logic, fairness, and data integrity
 
 **Branch:** `work/codex`
 
-Codex owns implementation of the following feature modules and their tests:
+Codex owns implementation of the following feature modules and their tests (module list unchanged; Cursor owns the larger supporting + product slice at 40%):
 
 1. **Fair chore allocation engine**
    - Workload/difficulty scoring; compare effort, not only task count.
@@ -128,11 +128,11 @@ Claude owns implementation of the following UI and frontend feature modules:
 
 Claude must push real implementation, run/setup instructions, component notes, and a GitHub handoff—not only mockups.
 
-### 2.3 Cursor Agent — 20%: Supporting experience, gamification, and quality-facing UI
+### 2.3 Cursor Agent — 40%: Supporting experience, gamification, and quality-facing UI
 
 **Branch:** `work/cursor`
 
-Cursor Agent owns the following initial implementation modules, separate from its later integration role:
+Cursor Agent owns the larger supporting + product slice (40%) for the following initial implementation modules, separate from its later integration role:
 
 1. **Family Garden**
    - Shared, non-competitive family progress visual.
@@ -163,7 +163,7 @@ Cursor Agent owns the following initial implementation modules, separate from it
 
 Cursor Agent must push these assigned features, integration notes, and a GitHub handoff on `work/cursor` before it begins the final merge on `main`.
 
-## 3. Cursor Final Integration and QA — After the 20% Build
+## 3. Cursor Final Integration and QA — After the 40% Build
 
 When Codex, Claude, and Cursor Agent finish their assigned work on their branches, the project lead combines everything in Cursor via GitHub: fetch the three workstream branches (and/or merge their PRs), then integrate on `main`.
 
@@ -492,7 +492,7 @@ Cursor must test after merging the three GitHub branches into `main`:
 ## 19. Final Deliverable and Handoff
 
 ### Codex handoff (`work/codex`)
-- [ ] Assigned 40% feature implementation is complete or status is explicit.
+- [ ] Assigned 20% feature implementation is complete or status is explicit.
 - [ ] Branch pushed; latest SHA and PR URL listed.
 - [ ] Key paths and contracts listed (from git/PR).
 - [ ] Schema/migrations/setup included in-repo.
@@ -508,7 +508,7 @@ Cursor must test after merging the three GitHub branches into `main`:
 - [ ] Known issues and integration notes included (`HANDOFF.md` and/or PR body).
 
 ### Cursor Agent handoff (`work/cursor`)
-- [ ] Assigned 20% modules are implemented or status is explicit.
+- [ ] Assigned 40% modules are implemented or status is explicit.
 - [ ] Branch pushed; latest SHA and PR URL listed.
 - [ ] Key paths and shared event/contract usage listed (from git/PR).
 - [ ] Tests and setup notes included in-repo.
