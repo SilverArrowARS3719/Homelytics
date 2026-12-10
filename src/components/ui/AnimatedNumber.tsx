@@ -31,8 +31,9 @@ export function AnimatedNumber({ value, className }: { value: number; className?
   }, [value]);
 
   return (
-    <span className={className} aria-label={String(value)}>
+    <span className={className}>
       <span aria-hidden className="tabular-nums">{shown}</span>
+      <span className="sr-only">{value}</span>
     </span>
   );
 }

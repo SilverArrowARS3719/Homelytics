@@ -30,6 +30,8 @@ export function AppShell({ member, children }: { member: Member; children: React
   const { signOut } = useSession();
   const counts = usePendingCounts();
   const [more, setMore] = useState(false);
+  const [menu, setMenu] = useState(false);
+  const profileHref = member.role === "parent" ? `/parent/family/${member.id}` : "/child/profile";
 
   const items = navFor(member.role);
   const primary = mobilePrimary(member.role);
@@ -65,14 +67,14 @@ export function AppShell({ member, children }: { member: Member; children: React
             );
           })}
         </nav>
-        <div className="mt-3 flex items-center gap-3 rounded-card border border-line bg-raised p-3">
+        <Link href={profileHref} aria-label={`Your profile, ${member.name}`} className="lift mt-3 flex items-center gap-3 rounded-card border border-line bg-raised p-3">
           <Avatar member={member} />
           <div className="min-w-0 flex-1">
-            <p className="truncate font-bold text-forest-900">{member.name}</p>
+            <p className="truncate font-bold text-heading">{member.name}</p>
             <Badge tone={member.role === "parent" ? "brand" : "sun"}>{member.role === "parent" ? "Parent" : `Child${member.age ? ` · ${member.age}` : ""}`}</Badge>
           </div>
-        </div>
-        <button type="button" onClick={signOut} className="mt-2 min-h-10 rounded-control px-3 text-left text-sm font-semibold text-ink-soft hover:bg-forest-100">
+        </Link>
+        <button type="button" onClick={signOut} className="mt-2 min-h-10 rounded-control px-3 text-left text-sm font-semibold text-ink-soft transition-colors hover:bg-indigo-700 hover:text-heading">
           ↺ Switch profile
         </button>
       </aside>
@@ -84,7 +86,7 @@ export function AppShell({ member, children }: { member: Member; children: React
           <Link href={member.role === "parent" ? "/parent" : "/child"} aria-label="Homelytics home">
             <Logo className="w-28" />
           </Link>
-          <button type="button" onClick={signOut} className="flex min-h-11 items-center gap-2 rounded-full bg-raised py-1 pl-1 pr-3 text-sm font-semibold text-forest-900 shadow-card" aria-label={`Signed in as ${member.name}. Switch profile`}>
+          <button type="button" onClick={() => setMenu(true)} aria-haspopup="dialog" className="flex min-h-11 items-center gap-2 rounded-full bg-raised py-1 pl-1 pr-3 text-sm font-semibold text-heading shadow-card transition-transform duration-150 ease-snap active:scale-95" aria-label={`Signed in as ${member.name}. Profile menu`}>
             <Avatar member={member} size="sm" />
             {member.name}
           </button>
@@ -114,6 +116,12 @@ export function AppShell({ member, children }: { member: Member; children: React
         </nav>
       </div>
 
+      <Modal open={menu} onClose={() => setMenu(false)} title={member.name}>
+        <div className="flex flex-col gap-2">
+          <Link href={profileHref} onClick={() => setMenu(false)} className="flex min-h-12 items-center gap-3 rounded-control px-3 font-semibold text-heading hover:bg-indigo-700"><Avatar member={member} size="sm" />My profile</Link>
+          <button type="button" onClick={() => { setMenu(false); signOut(); }} className="flex min-h-12 items-center gap-3 rounded-control px-3 text-left font-semibold text-heading hover:bg-indigo-700"><span aria-hidden className="text-lg">↺</span>Switch profile</button>
+        </div>
+      </Modal>
       <Modal open={more} onClose={() => setMore(false)} title="More">
         <ul className="flex flex-col gap-1">
           {overflow.map((i) => (

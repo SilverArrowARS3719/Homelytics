@@ -6,7 +6,7 @@ import { useEffect } from "react";
 import type { Member } from "@/lib/contracts/types";
 import { useQuery } from "@/lib/data/hooks";
 import { useSession } from "@/lib/session/session";
-import { Avatar, Badge, EmptyState, LinkButton, PageSkeleton } from "@/components/ui";
+import { Avatar, Badge, EmptyState, LinkButton } from "@/components/ui";
 import { DemoBanner } from "@/components/app/DemoBanner";
 import { Logo } from "@/components/app/Logo";
 import { QueryBoundary } from "@/components/app/QueryBoundary";
@@ -87,7 +87,6 @@ export default function ProfilePicker() {
             );
           }}
         </QueryBoundary>
-        {q.status === "loading" && <span className="sr-only"><PageSkeleton /></span>}
       </main>
     </div>
   );

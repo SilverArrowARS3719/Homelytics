@@ -57,7 +57,7 @@ export function ChoreForm({
     if (!Number.isInteger(eff) || eff < 1 || eff > 10) return setError("Effort should be a whole number from 1 to 10.");
     const pts = Number(reward);
     if (!Number.isInteger(pts) || pts < 0) return setError("Points should be a whole number (0 or more).");
-    if (kind === "days" && days.length === 0) return setError("Choose at least one day for this schedule.");
+    if ((kind === "days" || kind === "weekly") && days.length === 0) return setError("Choose at least one day for this schedule.");
     const cleaned = items.map((i) => i.trim()).filter(Boolean);
     if (cleaned.length === 0) return setError("Add at least one quality check so children know what “done well” looks like.");
     setBusy(true);

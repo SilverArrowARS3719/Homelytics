@@ -240,8 +240,20 @@ export class DemoRepository implements HomelyticsRepository {
   }
 
   async updateMember(id: ID, patch: Partial<NewMemberInput>, actorId: ID): Promise<Member> {
-    this.assertParent(actorId);
+    // Parents can edit anyone. A child may only change their OWN avatar/colour.
+    const actor = this.actor(actorId);
+    if (actor?.role === "child") {
+      const keys = Object.keys(patch).filter((k) => patch[k as keyof NewMemberInput] !== undefined);
+      if (actorId !== id || keys.some((k) => k !== "avatar" && k !== "color")) {
+        throw new HomelyticsError("FORBIDDEN", "Only a parent can change names, ages or other people's profiles.");
+      }
+    } else {
+      this.assertParent(actorId);
+    }
     const m = this.member(id);
+    if (patch.age !== undefined && m.role === "child" && (patch.age == null || patch.age < 1 || patch.age > 19)) {
+      throw new HomelyticsError("VALIDATION", "Enter the child's age (1–19).");
+    }
     if (patch.name !== undefined) {
       if (!patch.name.trim()) throw new HomelyticsError("VALIDATION", "Please enter a name.");
       m.name = patch.name.trim();
@@ -383,6 +395,12 @@ export class DemoRepository implements HomelyticsRepository {
     this.assertParent(actorId);
     const c = this.choreOf(id);
     c.archived = true;
+    if (c.recurrence.kind !== "none") c.recurrence.status = "ended";
+    // Remove it from upcoming plans; submitted/decided work keeps its history.
+    const today = todayString();
+    for (const a of this.state.assignments) {
+      if (a.choreId === id && a.dueDate >= today && (a.status === "assigned" || a.status === "redo")) a.status = "cancelled";
+    }
     this.commit();
     return clone(c);
   }

@@ -32,7 +32,11 @@ export default function ChildRewardsPage() {
         {({ balance, rewards, redemptions, requests, rules }) => {
           const goals = rewards.filter((r) => r.forMemberId === me.id);
           const shop = rewards.filter((r) => r.origin === "catalogue");
-          const active = (rewardId: string) => redemptions.find((x) => x.rewardId === rewardId && (x.status === "requested" || x.status === "approved" || x.status === "fulfilled"));
+          // Catalogue rewards can be redeemed again once fulfilled; a personal goal is redeemed once.
+          const active = (rewardId: string) => {
+            const isGoal = rewards.find((r) => r.id === rewardId)?.origin === "child_request";
+            return redemptions.find((x) => x.rewardId === rewardId && (x.status === "requested" || x.status === "approved" || (isGoal && x.status === "fulfilled")));
+          };
           const pendingReqs = requests.filter((r) => r.status !== "accepted");
 
           const RedeemButton = ({ id, cost }: { id: string; cost: number }) => {

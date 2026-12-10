@@ -190,6 +190,7 @@ export interface HomelyticsRepository {
   updateHousehold(patch: Pick<Household, "name">): Promise<Household>;
   listMembers(): Promise<Member[]>;
   createMember(input: NewMemberInput, actorId: ID): Promise<Member>;
+  /** Parents: anyone. Children: only their own avatar/colour (FORBIDDEN otherwise). */
   updateMember(id: ID, patch: Partial<NewMemberInput>, actorId: ID): Promise<Member>;
   getRules(): Promise<HouseholdRules>;
   updateRules(
@@ -203,6 +204,7 @@ export interface HomelyticsRepository {
   createChore(input: ChoreInput, actorId: ID): Promise<Chore>;
   updateChore(id: ID, patch: Partial<ChoreInput>, actorId: ID): Promise<Chore>;
   setRecurrenceStatus(choreId: ID, status: RecurrenceStatus, actorId: ID): Promise<Chore>;
+  /** "Delete" in the UI: hides the chore, ends its schedule, cancels upcoming un-submitted assignments; history is kept. */
   archiveChore(id: ID, actorId: ID): Promise<Chore>;
 
   /* assignments (instances) + planner */

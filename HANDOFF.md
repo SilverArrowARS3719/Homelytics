@@ -50,6 +50,10 @@ Env var names only: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_
 - `npx tsx tests/demo-rules.test.ts`: 47 business-rule checks against the demo repo, all pass (duplicate award blocked, reasons required, ineligible chores never assigned, planner idempotent, pinned chores stay, redemption spends once, rules toggles enforced, role checks).
 - `node tests/e2e-demo-slice.js` (Playwright, needs `npm run build && PORT=3100 npm start`): parent → chore → auto-plan → review (withhold blocked without reason, award once) → child submit → withhold with reason → child sees reason → appeal → approve → reward request → accept target 250 → progress → redemption → history; mobile (390px) no overflow; 0 console errors. Passed.
 
+## Checklist suite (latest)
+- `npx tsx tests/profile-chore-rules.test.ts`: 34 checks (onboarding/members, child self-edit limits, eligibility overrides, chore create/edit/recurrence/pause/delete, repeat redemptions): pass.
+- `node tests/e2e-full-checklist.js` (Playwright + optional axe via `AXE_PATH`): 57 UI checks covering onboarding wizard, profiles, role nav, eligibility, planner, chore CRUD, quality/review/feedback/appeal/redo, rewards, redemption, extra chores, tokens, skeleton SSR, skip link, axe WCAG 2.1 AA on 17 pages (0 violations): pass.
+
 ## Known gaps / assumptions
 - Auto-plan is a simple effort-balancing placeholder. Fairness trend is last 4 weeks of assigned effort.
 - Overdue handling, bonus challenges, Garden, Companion, Timeline page, rules editor are out of scope for this branch.

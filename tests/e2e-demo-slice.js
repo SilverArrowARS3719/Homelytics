@@ -1,6 +1,6 @@
 const { chromium } = require("playwright");
 const BASE = "http://localhost:3100";
-const SHOTS = "./tests/shots";
+const SHOTS = process.env.SHOTS || "./tests/shots";
 let failures = 0;
 const step = (ok, label) => { console.log(ok ? "ok  " : "FAIL", label); if (!ok) failures++; };
 
@@ -8,6 +8,7 @@ const step = (ok, label) => { console.log(ok ? "ok  " : "FAIL", label); if (!ok)
   const browser = await chromium.launch();
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 860 } });
   const page = await ctx.newPage();
+  const _shot = page.screenshot.bind(page); page.screenshot = async (o) => { await page.waitForTimeout(700); return _shot(o); };
   const errors = [];
   page.on("pageerror", (e) => errors.push("pageerror: " + e.message));
   page.on("console", (m) => { if (m.type() === "error") errors.push("console: " + m.text()); });
@@ -63,8 +64,8 @@ const step = (ok, label) => { console.log(ok ? "ok  " : "FAIL", label); if (!ok)
   await page.getByRole("heading", { name: /Hi, Ari/ }).waitFor();
   await page.screenshot({ path: `${SHOTS}/06-child-home.png`, fullPage: true });
   await page.getByText("Load the dishwasher").first().click();
-  await page.getByLabel("Scrape plates into the bin").check();
-  await page.getByLabel("Dishwasher door closed").check();
+  await page.getByText("Scrape plates into the bin").click();
+  await page.getByText("Dishwasher door closed").click();
   await page.getByRole("button", { name: /submit/ }).click();
   await page.getByText(/Submitted! A parent will take a look/).first().waitFor();
   step(true, "child submitted completion");
@@ -150,6 +151,7 @@ const step = (ok, label) => { console.log(ok ? "ok  " : "FAIL", label); if (!ok)
   // --- mobile layouts
   const m = await browser.newContext({ viewport: { width: 390, height: 800 }, deviceScaleFactor: 2 });
   const mp = await m.newPage();
+  const _mshot = mp.screenshot.bind(mp); mp.screenshot = async (o) => { await mp.waitForTimeout(700); return _mshot(o); };
   await mp.goto(BASE + "/");
   await mp.getByRole("button", { name: /Maya/ }).click();
   await mp.getByRole("heading", { name: /Maya/ }).waitFor();

@@ -67,3 +67,27 @@ export function PageSkeleton({ rows = 3 }: { rows?: number }) {
     </div>
   );
 }
+
+/** Skeleton shaped like the app shell (sidebar + header + cards) while a profile loads. */
+export function ShellSkeleton() {
+  return (
+    <div role="status" aria-label="Loading" className="min-h-dvh md:flex">
+      <div className="hidden w-64 shrink-0 flex-col gap-3 border-r border-line p-4 md:flex">
+        <Skeleton className="mb-4 h-12 w-40" />
+        {Array.from({ length: 7 }, (_, i) => <Skeleton key={i} className="h-10 w-full" />)}
+      </div>
+      <div className="mx-auto w-full max-w-5xl flex-1 px-4 pt-8 sm:px-6">
+        <Skeleton className="h-9 w-64" />
+        <Skeleton className="mt-2 h-5 w-80 max-w-full" />
+        <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-20 rounded-card" />)}
+        </div>
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          <Skeleton className="h-56 rounded-card" />
+          <Skeleton className="h-56 rounded-card" />
+        </div>
+      </div>
+      <span className="sr-only">Loading…</span>
+    </div>
+  );
+}

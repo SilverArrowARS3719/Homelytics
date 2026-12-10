@@ -42,7 +42,7 @@ export default function FamilyPage() {
               ))}
             </ul>
             <Modal open={adding} onClose={() => setAdding(false)} title="Add a family member">
-              <MemberForm submitLabel="Add member" onCancel={() => setAdding(false)} onSubmit={async (v) => { await repo.createMember(v, me.id); toast.success(`${v.name} added`); setAdding(false); }} />
+              <MemberForm seed={members.length} submitLabel="Add member" onCancel={() => setAdding(false)} onSubmit={async (v) => { await repo.createMember(v, me.id); toast.success(`${v.name} added`); setAdding(false); }} />
             </Modal>
           </>
         )}

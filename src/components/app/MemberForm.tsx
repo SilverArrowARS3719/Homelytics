@@ -12,18 +12,23 @@ export function MemberForm({
   onSubmit,
   onCancel,
   lockRole,
+  defaultRole,
+  seed = 0,
 }: {
   initial?: Member;
   submitLabel: string;
   onSubmit: (v: NewMemberInput) => Promise<void>;
   onCancel?: () => void;
   lockRole?: boolean;
+  defaultRole?: Role;
+  /** Varies the default avatar/colour so new members don't all look the same. */
+  seed?: number;
 }) {
   const [name, setName] = useState(initial?.name ?? "");
-  const [role, setRole] = useState<Role>(initial?.role ?? "child");
+  const [role, setRole] = useState<Role>(initial?.role ?? defaultRole ?? "child");
   const [age, setAge] = useState(initial?.age ? String(initial.age) : "");
-  const [avatar, setAvatar] = useState(initial?.avatar ?? AVATARS[0]);
-  const [color, setColor] = useState(initial?.color ?? MEMBER_COLORS[0]);
+  const [avatar, setAvatar] = useState(initial?.avatar ?? AVATARS[seed % AVATARS.length]);
+  const [color, setColor] = useState(initial?.color ?? MEMBER_COLORS[seed % MEMBER_COLORS.length]);
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 

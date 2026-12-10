@@ -35,6 +35,7 @@ export const CHILD_NAV: NavItem[] = [
   { href: "/child/rewards", label: "Rewards", icon: "🎁" },
   { href: "/child/extra", label: "Extra chores", icon: "🙋" },
   { href: "/child/points", label: "My points", icon: "⭐" },
+  { href: "/child/profile", label: "Me", icon: "🙂" },
   { href: "/garden", label: "Garden", icon: "🌱", owner: "codex", enabled: false },
   { href: "/companion", label: "Companion", icon: "🐾", owner: "codex", enabled: false },
   { href: "/challenges", label: "Challenges", icon: "🏆", owner: "codex", enabled: false },

@@ -7,6 +7,6 @@ export { ProgressBar } from "./ProgressBar";
 export { Field, TextField, TextArea, Select, Checkbox, Toggle, TickBox } from "./Form";
 export { Modal, ConfirmDialog } from "./Modal";
 export { ToastProvider, useToast } from "./Toast";
-export { EmptyState, ErrorState, Skeleton, PageSkeleton } from "./States";
+export { EmptyState, ErrorState, Skeleton, PageSkeleton, ShellSkeleton } from "./States";
 export { SegmentedControl } from "./Tabs";
 export { AnimatedNumber } from "./AnimatedNumber";

@@ -54,7 +54,7 @@ export default function ChoreDetailPage() {
             <PageHeader
               title={chore.name}
               subtitle={chore.description}
-              action={<div className="flex gap-2"><Button variant="secondary" onClick={() => setEditing(true)}>Edit</Button><Button variant="danger" onClick={() => setArchive(true)}>Archive</Button></div>}
+              action={<div className="flex gap-2"><Button variant="secondary" onClick={() => setEditing(true)}>Edit</Button><Button variant="danger" onClick={() => setArchive(true)}>Delete</Button></div>}
             />
             <div className="grid gap-4 md:grid-cols-2">
               <Card>
@@ -107,7 +107,7 @@ export default function ChoreDetailPage() {
                 )}
               </Card>
             </div>
-            <ConfirmDialog open={archive} title="Archive this chore?" description="It won't be planned again, but its history stays in the ledger." confirmLabel="Archive" tone="danger" onCancel={() => setArchive(false)} onConfirm={async () => { await run(() => repo.archiveChore(chore.id, me.id), "Chore archived"); router.push("/parent/chores"); }} />
+            <ConfirmDialog open={archive} title={`Delete “${chore.name}”?`} description="It's removed from your chore list and from upcoming plans. Anything already submitted, and all points history, stays on record." confirmLabel="Delete chore" tone="danger" onCancel={() => setArchive(false)} onConfirm={async () => { const ok = await run(() => repo.archiveChore(chore.id, me.id), "Chore deleted"); setArchive(false); if (ok) router.push("/parent/chores"); }} />
           </>
         );
       }}

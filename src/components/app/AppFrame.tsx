@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, type ReactNode } from "react";
 import type { Role } from "@/lib/contracts/types";
 import { MeProvider, useCurrentMember } from "@/lib/session/session";
-import { PageSkeleton } from "@/components/ui";
+import { ShellSkeleton } from "@/components/ui";
 import { AppShell } from "./AppShell";
 
 /**
@@ -25,11 +25,7 @@ export function AppFrame({ role, children }: { role?: Role; children: ReactNode 
   }, [me, role, router]);
 
   if (me.status !== "ready" || (role && me.member.role !== role)) {
-    return (
-      <div className="mx-auto max-w-3xl p-6">
-        <PageSkeleton />
-      </div>
-    );
+    return <ShellSkeleton />;
   }
   return (
     <MeProvider member={me.member}>
