@@ -1,9 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Card, PageHeading } from "../_components/shell";
 import { useMe } from "@/lib/session/session";
-import { useRepository } from "@/lib/data/provider";
 import { useQuery } from "@/lib/data/hooks";
 
 const companions = [
@@ -22,21 +21,26 @@ const cheer = ["You showed up and gave it a go. That matters!", "One small step 
 
 export default function CompanionPage() {
   const me = useMe();
-  const repo = useRepository();
-  const members = useQuery((r) => r.listMembers());
-  const chores = useQuery((r) => r.listChores());
   const assignments = useQuery((r) => r.listAssignments({ memberId: me.id }));
+  const balance = useQuery((r) => r.getBalance(me.id));
   const [selectedPet, setSelectedPet] = useState(0);
   const [messageIndex, setMessageIndex] = useState(0);
   const [mood, setMood] = useState("😊");
   const [speaking, setSpeaking] = useState(false);
   const storageKey = `homelytics.companion.${me.id}`;
-  const storedPet = typeof window === "undefined" ? null : window.localStorage.getItem(storageKey);
-  const selected = storedPet ? Math.max(0, companions.findIndex((item) => item.name === storedPet)) : selectedPet;
+  const [loadedPet, setLoadedPet] = useState(false);
+  useEffect(() => {
+    const stored = window.localStorage.getItem(storageKey);
+    if (stored) {
+      const index = companions.findIndex((item) => item.name === stored);
+      if (index >= 0) setSelectedPet(index);
+    }
+    setLoadedPet(true);
+  }, [storageKey]);
+  const selected = selectedPet;
   const pet = companions[selected];
   const child = me;
   const done = assignments.status === "ready" ? assignments.data.filter((a) => a.status === "awarded").length : 0;
-  const points = repo.getBalance(me.id);
   function chooseCompanion(index: number) { setSelectedPet(index); window.localStorage.setItem(storageKey, companions[index].name); }
   function speak() {
     if (!("speechSynthesis" in window)) { setSpeaking(false); return; }
@@ -50,7 +54,7 @@ export default function CompanionPage() {
     <PageHeading eyebrow="A little encouragement" title="Pick your companion" description="Choose a friendly sidekick that feels like you. Each child gets their own companion." />
     <div className="grid gap-5 xl:grid-cols-[.85fr_1.15fr]">
       <Card className="relative flex min-h-[420px] flex-col items-center justify-center overflow-hidden bg-gradient-to-b from-[#f3f9ec] to-[#fff5dc] text-center"><span className="absolute left-[12%] top-[15%] text-2xl text-sun-500">✦</span><span className="absolute right-[15%] top-[25%] text-lg text-forest-500">✿</span><span className="absolute bottom-[20%] left-[19%] text-xl text-sun-600">✧</span><button onClick={()=>setMood(mood==="😊"?"🥰":mood==="🥰"?"😴":"😊")} aria-label="Tap your companion to change its mood" className={`relative grid size-48 place-items-center rounded-[42%] ${pet.palette} text-8xl shadow-[inset_0_-10px_20px_rgba(31,61,34,.06)] transition duration-300 hover:scale-105 active:scale-95`}><span>{pet.emoji}</span><span className="absolute -right-2 top-7 grid size-10 place-items-center rounded-full bg-white text-xl shadow-card">{mood}</span></button><h2 className="mt-5 font-display text-2xl font-extrabold">{pet.name} the {pet.kind}</h2><p className="mt-1 max-w-sm text-sm leading-6 text-ink-muted">{pet.hello}</p><div className="mt-4 flex items-center gap-2"><button onClick={speak} className="rounded-full bg-forest-900 px-4 py-2.5 text-sm font-bold text-white hover:bg-forest-800">{speaking ? "Speaking…" : `Hear ${pet.name}’s voice`}</button><button onClick={()=>window.speechSynthesis.cancel()} className="rounded-full border border-line bg-white px-4 py-2.5 text-sm font-bold text-ink-soft">Stop</button></div><p aria-live="polite" className="mt-3 min-h-5 text-sm font-semibold text-forest-800">{pet.voice.text}</p><button onClick={()=>setMessageIndex((messageIndex+1)%cheer.length)} className="mt-2 text-xs font-bold text-forest-700">Another kind note: {cheer[messageIndex]}</button></Card>
-      <div><div className="mb-3 flex items-end justify-between"><div><h2 className="font-display text-xl font-extrabold">The companion collection</h2><p className="mt-1 text-sm text-ink-muted">10 friends, each with their own personality and voice.</p></div><span className="rounded-full bg-forest-100 px-3 py-1.5 text-xs font-extrabold text-forest-800">{companions.length} available</span></div><div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{companions.map((companion,index)=><button key={companion.name} onClick={()=>chooseCompanion(index)} aria-pressed={selected===index} className={`rounded-card border p-4 text-left transition hover:-translate-y-0.5 hover:shadow-card ${selected===index?"border-forest-500 bg-forest-50 ring-2 ring-forest-100":"border-line bg-white"}`}><span className={`mb-3 grid size-14 place-items-center rounded-2xl ${companion.palette} text-3xl`}>{companion.emoji}</span><span className="block font-display text-sm font-extrabold">{companion.name}</span><span className="text-xs text-ink-muted">{companion.kind}</span><span className="mt-2 block text-[10px] font-extrabold uppercase tracking-wide text-forest-700">{selected===index?"Selected ✓":"Tap to choose"}</span></button>)}</div><Card className="mt-4 flex items-center gap-4 bg-[#fffaf0]"><span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sun-100 text-2xl">✨</span><div><p className="font-display text-lg font-extrabold">{child.name}’s week</p><p className="mt-1 text-sm text-ink-muted">{done} helpful moments · {points.status === "ready" ? points.data : "—"} points earned</p><p className="mt-2 text-xs text-ink-muted">Your choice is saved on this device. Companions are for encouragement—no streaks or penalties.</p></div></Card></div>
+      <div><div className="mb-3 flex items-end justify-between"><div><h2 className="font-display text-xl font-extrabold">The companion collection</h2><p className="mt-1 text-sm text-ink-muted">10 friends, each with their own personality and voice.</p></div><span className="rounded-full bg-forest-100 px-3 py-1.5 text-xs font-extrabold text-forest-800">{companions.length} available</span></div><div className="grid grid-cols-2 gap-3 sm:grid-cols-3">{companions.map((companion,index)=><button key={companion.name} onClick={()=>chooseCompanion(index)} aria-pressed={selected===index} className={`rounded-card border p-4 text-left transition hover:-translate-y-0.5 hover:shadow-card ${selected===index?"border-forest-500 bg-forest-50 ring-2 ring-forest-100":"border-line bg-white"}`}><span className={`mb-3 grid size-14 place-items-center rounded-2xl ${companion.palette} text-3xl`}>{companion.emoji}</span><span className="block font-display text-sm font-extrabold">{companion.name}</span><span className="text-xs text-ink-muted">{companion.kind}</span><span className="mt-2 block text-[10px] font-extrabold uppercase tracking-wide text-forest-700">{selected===index?"Selected ✓":"Tap to choose"}</span></button>)}</div><Card className="mt-4 flex items-center gap-4 bg-[#fffaf0]"><span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-sun-100 text-2xl">✨</span><div><p className="font-display text-lg font-extrabold">{child.name}’s week</p><p className="mt-1 text-sm text-ink-muted">{done} helpful moments · {balance.status === "ready" ? balance.data : "—"} points earned</p><p className="mt-2 text-xs text-ink-muted">{loadedPet ? "Your companion choice is saved on this device." : "Loading your companion…"} Companions are for encouragement—no streaks or penalties.</p></div></Card></div>
     </div>
   </>;
 }
