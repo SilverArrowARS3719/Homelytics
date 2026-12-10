@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useQuery } from "@/lib/data/hooks";
 import { useRepository } from "@/lib/data/provider";
 import { useMe } from "@/lib/session/session";
-import { Badge, Button, Card, CardHeader, EmptyState, PageHeader, PointsChip, ProgressBar, StatusPill, TextArea, TextField } from "@/components/ui";
+import { AnimatedNumber, Badge, Button, Card, CardHeader, EmptyState, PageHeader, PointsChip, ProgressBar, StatusPill, TextArea, TextField } from "@/components/ui";
 import { QueryBoundary } from "@/components/app/QueryBoundary";
 import { useAction } from "@/components/app/useAction";
 
@@ -44,7 +44,7 @@ export default function ChildRewardsPage() {
 
           return (
             <div className="flex flex-col gap-6">
-              <Card className="flex items-center justify-between bg-forest-900 text-cream-50"><span className="font-semibold">You have</span><span className="text-3xl font-extrabold">⭐ {balance}</span></Card>
+              <Card className="flex items-center justify-between border-gold-500/30 bg-indigo-700"><span className="font-semibold text-ink-soft">You have</span><span className="text-3xl font-extrabold text-gold-500">⭐ <AnimatedNumber value={balance} /></span></Card>
 
               <section aria-labelledby="goals">
                 <CardHeader title={<span id="goals">Your goals</span>} />

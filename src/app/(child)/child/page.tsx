@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useQuery } from "@/lib/data/hooks";
 import { addDays, formatDay, relativeDay, todayString } from "@/lib/dates";
 import { useMe } from "@/lib/session/session";
-import { Avatar, Card, CardHeader, EmptyState, PageHeader, PointsChip, ProgressBar, StatusPill } from "@/components/ui";
+import { AnimatedNumber, Avatar, Card, CardHeader, EmptyState, PageHeader, PointsChip, ProgressBar, StatusPill } from "@/components/ui";
 import { QueryBoundary } from "@/components/app/QueryBoundary";
 
 const CHEERS = [
@@ -41,13 +41,14 @@ export default function ChildHome() {
           <>
             <PageHeader title={<span className="flex items-center gap-3"><Avatar member={me} size="lg" />Hi, {me.name}!</span>} subtitle={CHEERS[new Date().getDate() % CHEERS.length]} />
             <div className="grid gap-4 md:grid-cols-2">
-              <Card className="bg-gradient-to-br from-forest-900 to-forest-700 text-cream-50">
-                <p className="text-sm font-semibold text-forest-100">Your points</p>
-                <p className="mt-1 text-5xl font-extrabold">⭐ {balance}</p>
+              <Card className="relative overflow-hidden border-gold-500/30 bg-gradient-to-br from-indigo-600 via-indigo-700 to-indigo-800">
+                <div aria-hidden className="pointer-events-none absolute -right-10 -top-10 size-40 rounded-full bg-celadon-500/15 blur-2xl" />
+                <p className="relative text-sm font-semibold text-ink-soft">Your points</p>
+                <p className="relative mt-1 text-5xl font-extrabold text-gold-500">⭐ <AnimatedNumber value={balance} /></p>
                 {goal ? (
                   <div className="mt-4">
-                    <p className="mb-1.5 text-sm text-forest-100">Goal: {goal.emoji} {goal.title}</p>
-                    <ProgressBar value={balance} max={goal.pointsCost} label={`Progress to ${goal.title}`} className="bg-white/20" />
+                    <p className="mb-1.5 text-sm text-ink-soft">Goal: {goal.emoji} {goal.title}</p>
+                    <ProgressBar value={balance} max={goal.pointsCost} label={`Progress to ${goal.title}`} className="bg-indigo-900/70" />
                     <p className="mt-1.5 text-sm">{balance >= goal.pointsCost ? "You've reached your goal! 🎉" : `${goal.pointsCost - balance} points to go`}</p>
                   </div>
                 ) : <Link href="/child/rewards" className="mt-3 inline-block text-sm font-semibold underline underline-offset-4">Pick something to work towards →</Link>}
@@ -56,7 +57,7 @@ export default function ChildHome() {
                 <CardHeader title="To do" subtitle={`${todo.length === 0 ? "All done for now" : `${todo.length} to do`}`} />
                 {todo.length === 0 ? <EmptyState icon="🌟" title="You're all set" description="Nothing to do right now. Want to help with something extra?" action={<Link href="/child/extra" className="font-semibold text-forest-700 underline underline-offset-4">Ask for an extra chore</Link>} className="border-0 bg-transparent py-4" /> : (
                   <ul className="flex flex-col gap-2">{todo.map((a) => (
-                    <li key={a.id}><Link href={`/child/chores/${a.id}`} className="flex min-h-14 items-center gap-3 rounded-control border border-line bg-white p-3 transition hover:border-forest-500">
+                    <li key={a.id}><Link href={`/child/chores/${a.id}`} className="flex min-h-14 items-center gap-3 rounded-control border border-line bg-raised p-3 transition-colors hover:border-celadon-500">
                       <span aria-hidden className="text-2xl">{a.status === "redo" ? "🔁" : "🧹"}</span>
                       <span className="min-w-0 flex-1"><span className="block truncate font-bold text-forest-900">{chore(a.choreId)?.name}</span><span className="text-xs text-ink-muted">{relativeDay(a.dueDate)}{a.status === "redo" ? " · another try" : ""}</span></span>
                       <PointsChip points={chore(a.choreId)?.rewardPoints ?? 0} />
@@ -78,7 +79,7 @@ export default function ChildHome() {
               {upcoming.length > 0 && (
                 <Card className="md:col-span-2">
                   <CardHeader title="Coming up this week" />
-                  <ul className="grid gap-2 sm:grid-cols-2">{upcoming.map((a) => <li key={a.id}><Link href={`/child/chores/${a.id}`} className="flex items-center gap-2 rounded-control border border-line bg-white p-3 hover:border-forest-500"><span className="flex-1 font-semibold">{chore(a.choreId)?.name}</span><span className="text-xs text-ink-muted">{formatDay(a.dueDate)}</span></Link></li>)}</ul>
+                  <ul className="grid gap-2 sm:grid-cols-2">{upcoming.map((a) => <li key={a.id}><Link href={`/child/chores/${a.id}`} className="flex items-center gap-2 rounded-control border border-line bg-raised p-3 hover:border-forest-500"><span className="flex-1 font-semibold">{chore(a.choreId)?.name}</span><span className="text-xs text-ink-muted">{formatDay(a.dueDate)}</span></Link></li>)}</ul>
                 </Card>
               )}
             </div>

@@ -4,13 +4,13 @@ import { cn } from "./cn";
 type Tone = "neutral" | "success" | "warning" | "danger" | "info" | "brand" | "sun";
 
 const tones: Record<Tone, string> = {
-  neutral: "bg-cream-100 text-ink-soft",
+  neutral: "bg-raised text-ink-soft",
   success: "bg-success-soft text-success",
   warning: "bg-warning-soft text-warning",
   danger: "bg-danger-soft text-danger",
   info: "bg-info-soft text-info",
-  brand: "bg-forest-100 text-forest-900",
-  sun: "bg-sun-100 text-forest-900",
+  brand: "bg-indigo-600 text-celadon-100",
+  sun: "bg-gold-soft text-gold-400 ring-1 ring-inset ring-gold-500/30",
 };
 
 export function Badge({ tone = "neutral", children, className }: { tone?: Tone; children: ReactNode; className?: string }) {
@@ -52,8 +52,8 @@ export function PointsChip({ points, signed, className }: { points: number; sign
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1 rounded-full bg-sun-100 px-2.5 py-0.5 text-sm font-bold text-forest-900",
-        signed && points < 0 && "bg-cream-100 text-ink-soft",
+        "inline-flex items-center gap-1 rounded-full bg-gold-soft px-2.5 py-0.5 text-sm font-bold text-gold-400 ring-1 ring-inset ring-gold-500/30 tabular-nums",
+        signed && points < 0 && "bg-raised text-ink-soft",
         className,
       )}
       aria-label={`${text} points`}

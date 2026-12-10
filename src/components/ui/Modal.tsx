@@ -34,7 +34,7 @@ export function Modal({
         if (e.target === ref.current) onClose();
       }}
       aria-labelledby="modal-title"
-      className="m-auto w-[min(32rem,calc(100vw-1.5rem))] rounded-card border border-line bg-surface p-0 text-ink shadow-pop backdrop:bg-forest-950/50"
+      className="m-auto w-[min(32rem,calc(100vw-1.5rem))] rounded-card border border-line bg-surface p-0 text-ink shadow-pop"
     >
       {open && (
         <div className="flex max-h-[85dvh] flex-col">

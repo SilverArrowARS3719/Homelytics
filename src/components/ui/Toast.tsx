@@ -44,13 +44,13 @@ export function ToastProvider({ children }: { children: ReactNode }) {
             key={t.id}
             role={t.tone === "error" ? "alert" : "status"}
             className={cn(
-              "pointer-events-auto max-w-md rounded-control px-4 py-3 text-sm font-semibold shadow-pop",
-              t.tone === "success" && "bg-forest-900 text-cream-50",
-              t.tone === "error" && "bg-danger text-white",
-              t.tone === "info" && "bg-info text-white",
+              "pointer-events-auto max-w-md animate-toast-in rounded-control px-4 py-3 text-sm font-semibold shadow-pop",
+              t.tone === "success" && "bg-indigo-600 text-celadon-50 ring-1 ring-gold-500/60",
+              t.tone === "error" && "bg-indigo-600 text-danger ring-1 ring-danger/50",
+              t.tone === "info" && "bg-indigo-600 text-info ring-1 ring-info/40",
             )}
           >
-            {t.tone === "success" ? "✓ " : ""}
+            {t.tone === "success" ? <span className="mr-1 inline-block animate-tick text-gold-500">✓</span> : null}
             {t.message}
           </div>
         ))}

@@ -160,7 +160,7 @@ export function ChoreForm({
                   type="button"
                   aria-pressed={days.includes(d)}
                   onClick={() => (kind === "weekly" ? setDays([d]) : toggleDay(d))}
-                  className={cn("min-h-11 min-w-12 rounded-control border px-3 text-sm font-semibold", days.includes(d) ? "border-forest-900 bg-forest-900 text-cream-50" : "border-line bg-white text-ink-soft hover:bg-forest-50")}
+                  className={cn("min-h-11 min-w-12 rounded-control border px-3 text-sm font-semibold transition-[background-color,border-color,transform] duration-150 ease-snap active:scale-95", days.includes(d) ? "border-gold-500 bg-gold-500 text-indigo-900" : "border-line bg-raised text-ink-soft hover:bg-forest-50")}
                 >
                   {weekdayShort(d)}
                 </button>

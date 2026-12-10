@@ -27,7 +27,7 @@ export function Avatar({
     <span
       role="img"
       aria-label={member.name}
-      className={cn("inline-flex shrink-0 items-center justify-center rounded-full ring-2 ring-white", BG[member.color] ?? "bg-member-leaf", SIZE[size], className)}
+      className={cn("inline-flex shrink-0 items-center justify-center rounded-full ring-2 ring-canvas", BG[member.color] ?? "bg-member-leaf", SIZE[size], className)}
     >
       <span aria-hidden>{member.avatar}</span>
     </span>

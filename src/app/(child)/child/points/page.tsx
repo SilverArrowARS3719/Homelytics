@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useQuery } from "@/lib/data/hooks";
 import { useMe } from "@/lib/session/session";
-import { Card, EmptyState, PageHeader, SegmentedControl } from "@/components/ui";
+import { AnimatedNumber, Card, EmptyState, PageHeader, SegmentedControl } from "@/components/ui";
 import { LedgerList } from "@/components/app/LedgerList";
 import { QueryBoundary } from "@/components/app/QueryBoundary";
 
@@ -21,7 +21,7 @@ export default function ChildPointsPage() {
       <QueryBoundary query={q}>
         {({ balance, events, members }) => (
           <div className="flex flex-col gap-4">
-            <Card className="flex items-center justify-between bg-forest-900 text-cream-50"><span className="font-semibold">Current balance</span><span className="text-3xl font-extrabold">⭐ {balance}</span></Card>
+            <Card className="flex items-center justify-between border-gold-500/30 bg-indigo-700"><span className="font-semibold text-ink-soft">Current balance</span><span className="text-3xl font-extrabold text-gold-500">⭐ <AnimatedNumber value={balance} /></span></Card>
             <SegmentedControl label="Filter history" value={filter} onChange={setFilter} options={[{ value: "all", label: "Everything" }, { value: "withheld", label: "Withheld & removed" }]} />
             {events.length === 0 ? <EmptyState icon="📒" title={filter === "withheld" ? "Nothing withheld" : "No history yet"} description={filter === "withheld" ? "If points are ever withheld or removed, you'll see the reason here." : "Finish a chore to see your first points."} /> : <LedgerList events={events} members={members} showMember={false} />}
           </div>

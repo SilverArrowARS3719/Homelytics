@@ -6,11 +6,11 @@ type Variant = "primary" | "accent" | "secondary" | "ghost" | "danger";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-forest-900 text-cream-50 hover:bg-forest-800 active:bg-forest-950 shadow-sm",
-  accent: "bg-sun-500 text-forest-950 hover:bg-sun-400 active:bg-sun-600 shadow-sm",
-  secondary: "bg-surface text-forest-900 border border-line hover:bg-forest-50 active:bg-forest-100",
-  ghost: "bg-transparent text-forest-900 hover:bg-forest-100 active:bg-forest-100",
-  danger: "bg-danger-soft text-danger hover:bg-[#f6d3cc] active:bg-[#f1c3ba]",
+  primary: "bg-gold-500 text-indigo-900 hover:bg-gold-400 active:bg-gold-600 shadow-[0_6px_18px_rgb(242_181_58/0.22)]",
+  accent: "bg-gold-500 text-indigo-900 hover:bg-gold-400 active:bg-gold-600 shadow-[0_6px_18px_rgb(242_181_58/0.22)]",
+  secondary: "bg-raised text-celadon-100 border border-line hover:border-celadon-600 hover:bg-indigo-600 active:bg-indigo-600",
+  ghost: "bg-transparent text-celadon-300 hover:bg-indigo-700 hover:text-celadon-50",
+  danger: "bg-danger-soft text-danger hover:bg-[rgb(245_120_105/0.25)]",
 };
 const sizes: Record<Size, string> = {
   sm: "min-h-9 px-3 text-sm",
@@ -19,7 +19,7 @@ const sizes: Record<Size, string> = {
 };
 
 const base =
-  "inline-flex items-center justify-center gap-2 rounded-control font-semibold transition-colors disabled:opacity-50 disabled:pointer-events-none select-none";
+  "inline-flex items-center justify-center gap-2 rounded-control font-semibold select-none transition-[transform,background-color,border-color,box-shadow,color] duration-150 ease-snap active:scale-[0.97] disabled:opacity-50 disabled:pointer-events-none";
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: Variant;

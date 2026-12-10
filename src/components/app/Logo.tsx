@@ -4,7 +4,7 @@ import { cn } from "@/components/ui";
 export function Logo({ className, priority }: { className?: string; priority?: boolean }) {
   return (
     <Image
-      src="/brand/homelytics-logo-transparent.webp"
+      src="/brand/homelytics-logo-dark.webp"
       alt="Homelytics"
       width={960}
       height={493}

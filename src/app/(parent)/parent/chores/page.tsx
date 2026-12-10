@@ -20,7 +20,7 @@ export default function ChoresPage() {
               {chores.map((c) => (
                 <li key={c.id}>
                   <Link href={`/parent/chores/${c.id}`} className="block h-full">
-                    <Card className="h-full transition hover:border-forest-300 hover:shadow-pop">
+                    <Card className="h-full lift">
                       <div className="flex items-start justify-between gap-2">
                         <h2 className="text-lg font-bold text-forest-900">{c.name}</h2>
                         <PointsChip points={c.rewardPoints} />

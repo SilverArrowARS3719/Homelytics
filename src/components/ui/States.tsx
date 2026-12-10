@@ -20,7 +20,7 @@ export function EmptyState({
       className={cn(
         "flex flex-col items-center gap-2 rounded-card px-6 py-10 text-center",
         !/(^|\s)border-0\b/.test(className ?? "") && "border border-dashed border-line",
-        !/(^|\s)bg-/.test(className ?? "") && "bg-white/60",
+        !/(^|\s)bg-/.test(className ?? "") && "bg-surface/60",
         className,
       )}
     >
@@ -53,7 +53,7 @@ export function ErrorState({ error, onRetry }: { error?: Error | string | null; 
 }
 
 export function Skeleton({ className }: { className?: string }) {
-  return <div aria-hidden className={cn("animate-pulse rounded-control bg-cream-200/70", className)} />;
+  return <div aria-hidden className={cn("animate-shimmer rounded-control bg-indigo-600", className)} />;
 }
 
 export function PageSkeleton({ rows = 3 }: { rows?: number }) {

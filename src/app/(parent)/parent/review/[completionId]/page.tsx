@@ -8,7 +8,7 @@ import { useQuery } from "@/lib/data/hooks";
 import { useRepository } from "@/lib/data/provider";
 import { formatTimestamp } from "@/lib/dates";
 import { useMe } from "@/lib/session/session";
-import { Avatar, Badge, Button, Card, CardHeader, ConfirmDialog, PageHeader, PointsChip, SegmentedControl, StatusPill, TextArea, TextField, cn, useToast } from "@/components/ui";
+import { Avatar, Badge, Button, Card, CardHeader, ConfirmDialog, PageHeader, PointsChip, SegmentedControl, StatusPill, TextArea, TextField, TickBox, cn, useToast } from "@/components/ui";
 import { EvidenceField } from "@/components/app/EvidenceField";
 import { QueryBoundary } from "@/components/app/QueryBoundary";
 import { errorMessage } from "@/lib/data/hooks";
@@ -82,7 +82,7 @@ export default function ReviewDetailPage() {
                     return (
                       <li key={item.id} className="rounded-control border border-line p-3">
                         <div className="flex items-start gap-2">
-                          <span aria-hidden>{childTicked ? "✅" : "⬜"}</span>
+                          <TickBox checked={childTicked} />
                           <div className="min-w-0 flex-1">
                             <p className="font-semibold">{item.text}</p>
                             <p className="text-xs text-ink-muted">{childTicked ? `${child.name} ticked this` : `${child.name} didn't tick this`}</p>
@@ -127,11 +127,11 @@ export default function ReviewDetailPage() {
               )}
 
               {appeals.length > 0 && (
-                <Card className={cn("md:col-span-2", openAppeal && "border-sun-400 bg-sun-50")}>
+                <Card className={cn("md:col-span-2", openAppeal && "border-gold-500/40 bg-gold-faint")}>
                   <CardHeader title="Second-look request" subtitle="Appeals are a normal, healthy part of fairness." />
                   <ul className="flex flex-col gap-3">
                     {appeals.map((a) => (
-                      <li key={a.id} className="rounded-control bg-white p-3 ring-1 ring-line">
+                      <li key={a.id} className="rounded-control bg-raised p-3 ring-1 ring-line">
                         <p className="text-sm text-ink-muted">{members.find((m) => m.id === a.requestedById)?.name} asked for {a.kind === "redo" ? "a redo" : "a review"} · <StatusPill status={a.status} /></p>
                         <p className="mt-1">“{a.message}”</p>
                         {a.resolution && <p className="mt-2 rounded-control bg-cream-100 px-3 py-2 text-sm text-ink-soft"><span className="font-semibold">Your reply: </span>{a.resolution.explanation || "—"}</p>}

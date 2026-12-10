@@ -20,9 +20,9 @@ export function ProgressBar({
       aria-valuenow={Math.min(value, max)}
       aria-valuemin={0}
       aria-valuemax={max}
-      className={cn("h-3 w-full overflow-hidden rounded-full bg-forest-100", className)}
+      className={cn("h-3 w-full overflow-hidden rounded-full bg-indigo-600", className)}
     >
-      <div className="h-full rounded-full bg-gradient-to-r from-forest-500 to-sun-500 transition-[width] duration-500" style={{ width: `${pct}%` }} />
+      <div className="h-full origin-left animate-grow-x rounded-full bg-gradient-to-r from-celadon-500 to-gold-500 transition-[width] duration-700 ease-snap" style={{ width: `${pct}%` }} />
     </div>
   );
 }

@@ -20,7 +20,7 @@ function Chip({ a, chore, onOpen }: { a: ChoreAssignment; chore: Chore | undefin
       onClick={onOpen}
       className={cn(
         "w-full rounded-control border px-2.5 py-1.5 text-left text-sm leading-tight transition-colors hover:border-forest-500",
-        done ? "border-success/30 bg-success-soft" : a.status === "submitted" ? "border-sun-400 bg-sun-50" : "border-line bg-white",
+        done ? "border-success/30 bg-success-soft" : a.status === "submitted" ? "border-gold-500/40 bg-gold-faint" : "border-line bg-raised",
       )}
     >
       <span className="block font-semibold text-forest-900">{a.fixed ? "📌 " : ""}{chore?.name ?? "Chore"}</span>
@@ -117,7 +117,7 @@ export default function PlannerPage() {
               {/* mobile: day by day */}
               <div className="flex flex-col gap-3 md:hidden">
                 {days.map((d) => (
-                  <Card key={d} className={cn(d === today && "border-sun-400 bg-sun-50/50")}>
+                  <Card key={d} className={cn(d === today && "border-gold-500/40 bg-gold-faint/50")}>
                     <h2 className="mb-2 flex items-center gap-2 font-bold text-forest-900">{formatDay(d, { long: true })}{d === today && <Badge tone="sun">Today</Badge>}</h2>
                     <div className="flex flex-col gap-3">
                       {kids.map((k) => {

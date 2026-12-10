@@ -30,7 +30,7 @@ export default function FamilyPage() {
               {members.map((m) => (
                 <li key={m.id}>
                   <Link href={`/parent/family/${m.id}`}>
-                    <Card className="flex items-center gap-3 transition hover:border-forest-300 hover:shadow-pop">
+                    <Card className="flex items-center gap-3 lift">
                       <Avatar member={m} size="lg" />
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-lg font-bold text-forest-900">{m.name}</p>

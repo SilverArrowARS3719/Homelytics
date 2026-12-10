@@ -71,7 +71,7 @@ export function MemberForm({
         <legend className="mb-1.5 text-sm font-semibold text-forest-900">Avatar</legend>
         <div className="flex flex-wrap gap-2">
           {AVATARS.map((a) => (
-            <button key={a} type="button" aria-pressed={avatar === a} aria-label={`Avatar ${a}`} onClick={() => setAvatar(a)} className={cn("size-11 rounded-full border text-2xl", avatar === a ? "border-forest-900 bg-sun-100 ring-2 ring-sun-500" : "border-line bg-white hover:bg-forest-50")}>
+            <button key={a} type="button" aria-pressed={avatar === a} aria-label={`Avatar ${a}`} onClick={() => setAvatar(a)} className={cn("size-11 rounded-full border text-2xl", avatar === a ? "border-forest-900 bg-sun-100 ring-2 ring-sun-500" : "border-line bg-raised hover:bg-forest-50")}>
               {a}
             </button>
           ))}
@@ -81,7 +81,7 @@ export function MemberForm({
         <legend className="mb-1.5 text-sm font-semibold text-forest-900">Colour</legend>
         <div className="flex flex-wrap gap-2">
           {MEMBER_COLORS.map((c) => (
-            <button key={c} type="button" aria-pressed={color === c} aria-label={`Colour ${c}`} onClick={() => setColor(c)} className={cn("rounded-full p-0.5", color === c && "ring-2 ring-forest-900 ring-offset-2")}>
+            <button key={c} type="button" aria-pressed={color === c} aria-label={`Colour ${c}`} onClick={() => setColor(c)} className={cn("rounded-full p-0.5", color === c && "ring-2 ring-gold-500 ring-offset-2 ring-offset-indigo-900")}>
               <Avatar member={{ name: c, avatar: "", color: c }} size="sm" />
             </button>
           ))}

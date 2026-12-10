@@ -16,7 +16,7 @@ function ProfileCard({ member, onPick }: { member: Member; onPick: () => void })
     <button
       type="button"
       onClick={onPick}
-      className="group flex min-h-24 flex-col items-center gap-2 rounded-card border border-line bg-white p-4 text-center shadow-card transition hover:-translate-y-0.5 hover:border-forest-300 hover:shadow-pop focus-visible:-translate-y-0.5"
+      className="group flex min-h-24 flex-col items-center gap-2 rounded-card border border-line bg-raised p-4 text-center shadow-card lift"
     >
       <Avatar member={member} size="lg" />
       <span className="text-lg font-bold text-forest-900">{member.name}</span>

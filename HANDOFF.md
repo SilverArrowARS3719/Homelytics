@@ -17,6 +17,9 @@ Branch: `work/claude` · Shared scaffold + contracts already on `main` (commit `
 | Evidence upload | **Mock**: records file name only (`demo-evidence:<name>`), nothing uploaded |
 | Rules editor, Garden, Companion, Challenges, Timeline | Not mine (Codex). Nav entries exist, hidden until enabled |
 
+## Design system (updated)
+Dark theme on the project lead's palette: **Indigo `#0B1325`** (primary/structure), **Celadon `#A9CDBE`** (text), **Gold `#F2B53A`** (attention: primary buttons, key numbers, progress, highlights). Tokens live in `src/app/globals.css` (`bg-surface`, `bg-raised`, `text-ink`, `text-heading`, `bg-gold-500`, ...); legacy `forest-*/sun-*/cream-*` names are aliases so other branches' code adopts the palette automatically. Motion: strong ease-out (`ease-snap`), 150-280ms, press scale on buttons/cards, animated checkbox ticks, count-up balances, bars that grow in, dialogs/toasts that pop in; all disabled under `prefers-reduced-motion`. Logo recoloured for dark: `public/brand/homelytics-logo-dark.webp` (original kept).
+
 ## Everything is DEMO MODE
 - Data = `DemoRepository` (in-memory + `localStorage`, seeded family). Labelled by a banner on every screen.
 - Profile switcher is not authentication. UI role redirects are cosmetic; real enforcement must be server/DB-side (RLS).

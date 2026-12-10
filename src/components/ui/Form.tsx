@@ -4,7 +4,7 @@ import { useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttribu
 import { cn } from "./cn";
 
 const control =
-  "w-full min-h-11 rounded-control border border-line bg-white px-3.5 py-2 text-[0.95rem] text-ink placeholder:text-ink-muted/70 focus:border-forest-500 focus:outline-none focus:ring-2 focus:ring-sun-500/60 disabled:bg-cream-100 disabled:text-ink-muted";
+  "w-full min-h-11 rounded-control border border-line bg-raised px-3.5 py-2 text-[0.95rem] text-ink placeholder:text-ink-muted/70 focus:border-gold-500/70 focus:outline-none focus:ring-2 focus:ring-gold-500/30 disabled:bg-surface disabled:text-ink-muted";
 
 export function Field({
   label,
@@ -111,8 +111,21 @@ export function Checkbox({
         checked={checked}
         disabled={disabled}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 size-5 shrink-0 accent-forest-700"
+        className="peer sr-only"
       />
+      <span
+        aria-hidden
+        className={cn(
+          "mt-0.5 grid size-6 shrink-0 place-items-center rounded-md border-2 transition-[background-color,border-color,transform] duration-150 ease-snap peer-active:scale-90 peer-focus-visible:ring-2 peer-focus-visible:ring-gold-500 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-indigo-900",
+          checked ? "border-gold-500 bg-gold-500" : "border-celadon-600 bg-raised",
+        )}
+      >
+        {checked && (
+          <svg viewBox="0 0 20 20" className="size-4 animate-tick text-indigo-900" fill="none" stroke="currentColor" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M4 10.5l4 4 8-9" />
+          </svg>
+        )}
+      </span>
       <span className="min-w-0">
         <span className="block font-medium text-ink">{label}</span>
         {description && <span className="block text-sm text-ink-muted">{description}</span>}
@@ -150,13 +163,30 @@ export function Toggle({
         disabled={disabled}
         onClick={() => onChange(!checked)}
         className={cn(
-          "relative mt-0.5 h-7 w-12 shrink-0 rounded-full transition-colors disabled:opacity-50",
-          checked ? "bg-forest-700" : "bg-cream-200",
+          "relative mt-0.5 h-7 w-12 shrink-0 rounded-full transition-colors duration-200 ease-snap disabled:opacity-50",
+          checked ? "bg-gold-500" : "bg-indigo-500",
         )}
       >
-        <span className={cn("absolute top-0.5 size-6 rounded-full bg-white shadow transition-[left]", checked ? "left-[1.375rem]" : "left-0.5")} />
+        <span className={cn("absolute top-0.5 size-6 rounded-full bg-celadon-50 shadow transition-[left] duration-200 ease-snap", checked ? "left-[1.375rem]" : "left-0.5")} />
         <span className="sr-only">{checked ? "On" : "Off"}</span>
       </button>
     </div>
+  );
+}
+
+/** Read-only tick (same look as <Checkbox>): gold when met, hollow when not. */
+export function TickBox({ checked, label }: { checked: boolean; label?: string }) {
+  return (
+    <span
+      role="img"
+      aria-label={label ?? (checked ? "Done" : "Not ticked")}
+      className={cn("mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2", checked ? "border-gold-500 bg-gold-500" : "border-celadon-600 bg-raised")}
+    >
+      {checked && (
+        <svg aria-hidden viewBox="0 0 20 20" className="size-3.5 text-indigo-900" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M4 10.5l4 4 8-9" />
+        </svg>
+      )}
+    </span>
   );
 }

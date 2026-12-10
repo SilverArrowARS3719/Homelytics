@@ -17,7 +17,7 @@ function greeting() {
 function Stat({ href, icon, n, label }: { href: string; icon: string; n: number; label: string }) {
   return (
     <Link href={href} className="block">
-      <Card className="flex items-center gap-3 transition hover:border-forest-300 hover:shadow-pop">
+      <Card className="flex items-center gap-3 lift">
         <span aria-hidden className="text-3xl">{icon}</span>
         <div>
           <p className="text-2xl font-extrabold leading-none text-forest-900">{n}</p>

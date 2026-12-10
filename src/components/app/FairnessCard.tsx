@@ -69,10 +69,10 @@ export function FairnessCard({ weekStart }: { weekStart: string }) {
               <div
                 role="img"
                 aria-label={`${kid.name}: ${w.assignedEffort} effort points assigned, ${w.completedEffort} completed`}
-                className="relative h-3 overflow-hidden rounded-full bg-forest-50 ring-1 ring-inset ring-line"
+                className="relative h-3 overflow-hidden rounded-full bg-indigo-700 ring-1 ring-inset ring-line"
               >
-                <div className="absolute inset-y-0 left-0 rounded-full bg-forest-300/70" style={{ width: `${Math.min(100, (w.assignedEffort / Math.max(maxEffort, 10)) * 100)}%` }} />
-                <div className="absolute inset-y-0 left-0 rounded-full bg-forest-700" style={{ width: `${Math.min(100, (w.completedEffort / Math.max(maxEffort, 10)) * 100)}%` }} />
+                <div className="absolute inset-y-0 left-0 origin-left animate-grow-x rounded-full bg-celadon-600/70" style={{ width: `${Math.min(100, (w.assignedEffort / Math.max(maxEffort, 10)) * 100)}%` }} />
+                <div className="absolute inset-y-0 left-0 origin-left animate-grow-x rounded-full bg-gold-500" style={{ width: `${Math.min(100, (w.completedEffort / Math.max(maxEffort, 10)) * 100)}%` }} />
               </div>
               <div className="mt-1.5 flex items-end gap-1" aria-label={`${kid.name}'s last four weeks`} role="img">
                 {loads.map((wk, i) => {

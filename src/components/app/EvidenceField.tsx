@@ -23,7 +23,7 @@ export function EvidenceField({ value, onChange, label = "Photo or evidence (opt
           if (f.size > 5 * 1024 * 1024) return onChange(null);
           onChange(`demo-evidence:${f.name}`);
         }}
-        className="block w-full min-h-11 rounded-control border border-line bg-white px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-forest-100 file:px-3 file:py-1.5 file:font-semibold file:text-forest-900"
+        className="block w-full min-h-11 rounded-control border border-line bg-raised px-3 py-2 text-sm file:mr-3 file:rounded-md file:border-0 file:bg-forest-100 file:px-3 file:py-1.5 file:font-semibold file:text-forest-900"
       />
       {value && <span className="text-xs font-medium text-success">Attached: {value.replace("demo-evidence:", "")}</span>}
     </Field>

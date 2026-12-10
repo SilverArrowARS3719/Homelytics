@@ -15,7 +15,7 @@ export function SegmentedControl<T extends string>({
   label: string;
 }) {
   return (
-    <div role="radiogroup" aria-label={label} className="inline-flex max-w-full overflow-x-auto rounded-control bg-cream-100 p-1">
+    <div role="radiogroup" aria-label={label} className="inline-flex max-w-full overflow-x-auto rounded-control bg-raised p-1">
       {options.map((o) => (
         <button
           key={o.value}
@@ -24,8 +24,8 @@ export function SegmentedControl<T extends string>({
           aria-checked={value === o.value}
           onClick={() => onChange(o.value)}
           className={cn(
-            "min-h-9 shrink-0 rounded-[0.65rem] px-3.5 text-sm font-semibold transition-colors",
-            value === o.value ? "bg-white text-forest-900 shadow-sm" : "text-ink-soft hover:text-forest-900",
+            "min-h-9 shrink-0 rounded-[0.65rem] px-3.5 text-sm font-semibold transition-[background-color,color,transform] duration-150 ease-snap active:scale-95",
+            value === o.value ? "bg-gold-500 text-indigo-900 shadow-sm" : "text-ink-soft hover:text-celadon-50",
           )}
         >
           {o.label}

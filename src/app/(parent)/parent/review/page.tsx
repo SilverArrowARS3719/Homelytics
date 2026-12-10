@@ -30,7 +30,7 @@ export default function ReviewPage() {
                     {waiting.map((c) => (
                       <li key={c.id}>
                         <Link href={`/parent/review/${c.id}`}>
-                          <Card className="flex items-center gap-3 transition hover:border-forest-300 hover:shadow-pop">
+                          <Card className="flex items-center gap-3 lift">
                             <Avatar member={who(c.submittedById)} />
                             <div className="min-w-0 flex-1">
                               <p className="truncate font-bold text-forest-900">{chore(c.choreId)?.name}</p>
@@ -53,7 +53,7 @@ export default function ReviewPage() {
                       return (
                         <li key={a.id}>
                           <Link href={`/parent/review/${a.completionId}`}>
-                            <Card className="flex items-center gap-3 border-sun-400 bg-sun-50 transition hover:shadow-pop">
+                            <Card className="flex items-center gap-3 border-gold-500/40 bg-gold-faint transition hover:shadow-pop">
                               <Avatar member={who(a.requestedById)} />
                               <div className="min-w-0 flex-1">
                                 <p className="truncate font-bold text-forest-900">{chore(c.choreId)?.name}</p>

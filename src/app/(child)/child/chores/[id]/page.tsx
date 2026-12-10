@@ -7,7 +7,7 @@ import { useQuery } from "@/lib/data/hooks";
 import { useRepository } from "@/lib/data/provider";
 import { formatDay, formatTimestamp } from "@/lib/dates";
 import { useMe } from "@/lib/session/session";
-import { Badge, Button, Card, CardHeader, Checkbox, PageHeader, PointsChip, SegmentedControl, StatusPill, TextArea } from "@/components/ui";
+import { Badge, Button, Card, CardHeader, Checkbox, PageHeader, ProgressBar, TickBox, PointsChip, SegmentedControl, StatusPill, TextArea } from "@/components/ui";
 import { EvidenceField } from "@/components/app/EvidenceField";
 import { QueryBoundary } from "@/components/app/QueryBoundary";
 import { useAction } from "@/components/app/useAction";
@@ -48,6 +48,7 @@ export default function ChildChorePage() {
             <div className="flex flex-col gap-4">
               <Card>
                 <CardHeader title="What “done well” looks like" subtitle={canSubmit ? "Tick each one as you finish it." : undefined} />
+                {canSubmit && (<div className="mb-3 flex items-center gap-3"><ProgressBar value={checked.length} max={chore.checklist.length} label="Checklist progress" className="flex-1" /><span className="text-sm font-semibold tabular-nums text-ink-soft">{checked.length}/{chore.checklist.length}</span></div>)}
                 <ul className="flex flex-col">
                   {chore.checklist.map((item) => {
                     const fb = feedbackFor(item.id);
@@ -56,7 +57,7 @@ export default function ChildChorePage() {
                         {canSubmit ? (
                           <Checkbox label={item.text} checked={checked.includes(item.id)} onChange={(v) => setChecked((cur) => (v ? [...cur, item.id] : cur.filter((x) => x !== item.id)))} />
                         ) : (
-                          <p className="flex gap-2 py-2"><span aria-hidden>{completion?.checkedItemIds.includes(item.id) ? "✅" : "⬜"}</span>{item.text}</p>
+                          <p className="flex gap-3 py-2"><TickBox checked={!!completion?.checkedItemIds.includes(item.id)} />{item.text}</p>
                         )}
                         {fb && <p className="mb-2 ml-8 rounded-control bg-warning-soft px-3 py-2 text-sm text-warning">Feedback: {fb.note || "Take another look at this one."}</p>}
                       </li>
@@ -71,7 +72,7 @@ export default function ChildChorePage() {
                   <div className="flex flex-col gap-3">
                     <TextArea label="Add a note (optional)" value={note} onChange={(e) => setNote(e.target.value)} rows={2} placeholder="Anything your parent should know?" />
                     {evidenceNeeded && <EvidenceField value={evidence} onChange={setEvidence} required label="Photo of the finished job" />}
-                    <Button size="lg" variant="accent" loading={busy} onClick={async () => { const r = await run(() => repo.submitCompletion({ assignmentId: id, checkedItemIds: checked, note, evidenceRef: evidence }, me.id), chore.requiresReview || rules.requireApproval ? "Submitted! A parent will take a look." : "Done! Points added."); if (r) { setChecked([]); setNote(""); } }}>
+                    <Button size="lg" variant="accent" className={checked.length === chore.checklist.length ? "animate-glow" : ""} loading={busy} onClick={async () => { const r = await run(() => repo.submitCompletion({ assignmentId: id, checkedItemIds: checked, note, evidenceRef: evidence }, me.id), chore.requiresReview || rules.requireApproval ? "Submitted! A parent will take a look." : "Done! Points added."); if (r) { setChecked([]); setNote(""); } }}>
                       I&apos;m done: submit
                     </Button>
                     {checked.length < chore.checklist.length && <p className="text-xs text-ink-muted">Tip: tick everything you&apos;ve finished so your parent can see it.</p>}
@@ -79,13 +80,13 @@ export default function ChildChorePage() {
                 </Card>
               )}
 
-              {completion && completion.status === "submitted" && <Card className="bg-sun-50"><p className="font-semibold">Submitted {formatTimestamp(completion.submittedAt)}.</p><p className="text-ink-soft">Thanks! A parent will look at it soon.</p></Card>}
+              {completion && completion.status === "submitted" && <Card className="border-gold-500/40 bg-gold-faint"><p className="font-semibold">Submitted {formatTimestamp(completion.submittedAt)}.</p><p className="text-ink-soft">Thanks! A parent will look at it soon.</p></Card>}
 
               {completion?.decision && (
                 <Card className={completion.status === "awarded" ? "border-success/40 bg-success-soft" : ""}>
                   <CardHeader title={completion.status === "awarded" ? "🎉 Points awarded" : "Points withheld this time"} />
                   {completion.status === "awarded" && <PointsChip points={completion.decision.points} signed className="text-base" />}
-                  {completion.decision.reason && <p className="mt-2 rounded-control bg-white/70 px-3 py-2 text-ink-soft"><span className="font-semibold">{completion.status === "awarded" ? "Note: " : "Why: "}</span>{completion.decision.reason}</p>}
+                  {completion.decision.reason && <p className="mt-2 rounded-control bg-surface/70 px-3 py-2 text-ink-soft"><span className="font-semibold">{completion.status === "awarded" ? "Note: " : "Why: "}</span>{completion.decision.reason}</p>}
                   {completion.decision.evidenceRef && <p className="mt-2 text-xs text-ink-muted">Your parent attached evidence: {completion.decision.evidenceRef.replace("demo-evidence:", "")}</p>}
                 </Card>
               )}
@@ -102,7 +103,7 @@ export default function ChildChorePage() {
               )}
 
               {appeals.map((a) => (
-                <Card key={a.id} className={a.status === "open" ? "bg-sun-50" : ""}>
+                <Card key={a.id} className={a.status === "open" ? "border-gold-500/40 bg-gold-faint" : ""}>
                   <CardHeader title="Your second-look request" action={<StatusPill status={a.status} />} />
                   <p>“{a.message}”</p>
                   {a.resolution?.explanation && <p className="mt-2 rounded-control bg-cream-100 px-3 py-2 text-ink-soft"><span className="font-semibold">Parent reply: </span>{a.resolution.explanation}</p>}
