@@ -47,3 +47,4 @@ next-env.d.ts
 
 # keep the committed template
 !.env.example
+tests/shots/

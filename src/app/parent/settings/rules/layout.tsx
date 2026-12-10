@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
-import { CodexShell } from "@/app/(codex)/_components/shell";
+import { AppFrame } from "@/components/app/AppFrame";
 
 export default function RulesLayout({ children }: { children: ReactNode }) {
-  return <CodexShell>{children}</CodexShell>;
+  return <AppFrame role="parent">{children}</AppFrame>;
 }
