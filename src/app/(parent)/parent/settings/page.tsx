@@ -5,15 +5,9 @@ import { useState } from "react";
 import { useQuery } from "@/lib/data/hooks";
 import { useRepository } from "@/lib/data/provider";
 import { useMe } from "@/lib/session/session";
-import { Badge, Button, Card, CardHeader, PageHeader, TextField } from "@/components/ui";
+import { Button, Card, CardHeader, PageHeader, TextField } from "@/components/ui";
 import { QueryBoundary } from "@/components/app/QueryBoundary";
 import { useAction } from "@/components/app/useAction";
-
-/**
- * Settings shell (Claude). The rules editor lives at /parent/settings/rules and
- * is owned by the Codex workstream; flip RULES_EDITOR_AVAILABLE once it lands.
- */
-const RULES_EDITOR_AVAILABLE = false;
 
 const yesNo = (v: boolean) => (v ? "On" : "Off");
 
@@ -38,7 +32,7 @@ export default function SettingsPage() {
               <p className="mt-3 text-sm text-ink-muted">Signed in as {me.name} (parent). <Link href="/parent/family" className="font-semibold text-forest-700 underline underline-offset-4">Manage family members</Link></p>
             </Card>
             <Card>
-              <CardHeader title="Household rules" subtitle="What children can do and how points are reviewed." action={RULES_EDITOR_AVAILABLE ? <Link href="/parent/settings/rules" className="text-sm font-semibold text-forest-700 underline underline-offset-4">Edit rules</Link> : <Badge>Editor coming soon</Badge>} />
+              <CardHeader title="Household rules" subtitle="What children can do and how points are reviewed." action={<Link href="/parent/settings/rules" className="text-sm font-semibold text-gold-400 underline underline-offset-4">Edit rules</Link>} />
               <dl className="grid grid-cols-[1fr_auto] gap-x-4 gap-y-2 text-sm">
                 <dt>Parent approves completed chores</dt><dd className="font-semibold">{yesNo(rules.requireApproval)}</dd>
                 <dt>Children can request extra chores</dt><dd className="font-semibold">{yesNo(rules.allowExtraChoreRequests)}</dd>
@@ -46,7 +40,7 @@ export default function SettingsPage() {
                 <dt>Bonus challenges</dt><dd className="font-semibold">{yesNo(rules.allowBonusChallenges)}</dd>
                 <dt>Overdue chores</dt><dd className="font-semibold">{rules.overdueHandling === "keep_open" ? "Stay open" : rules.overdueHandling === "reassign" ? "Can be reassigned" : "Gentle reminder, no penalty"}</dd>
               </dl>
-              <p className="mt-3 text-xs text-ink-muted">Read-only summary. The rules editor is part of another workstream and is not connected yet.</p>
+              <p className="mt-3 text-xs text-ink-muted">This is a summary. Changes are saved from the rules screen.</p>
             </Card>
             <Card className="md:col-span-2">
               <CardHeader title="About demo mode" />

@@ -11,9 +11,18 @@ import { Logo } from "./Logo";
 import { mobilePrimary, navFor, type NavItem } from "./nav";
 import { usePendingCounts } from "./usePendingCounts";
 
-function isActive(pathname: string, href: string) {
+function isActive(pathname: string, href: string, hrefs: string[]) {
   if (href === "/parent" || href === "/child") return pathname === href;
-  return pathname === href || pathname.startsWith(href + "/");
+  const matches = pathname === href || pathname.startsWith(`${href}/`);
+  if (!matches) return false;
+  // /parent/settings must not stay lit while /parent/settings/rules is open.
+  return !hrefs.some(
+    (other) =>
+      other !== href &&
+      other.length > href.length &&
+      other.startsWith(href) &&
+      (pathname === other || pathname.startsWith(`${other}/`)),
+  );
 }
 
 function CountBadge({ n }: { n: number }) {
@@ -34,11 +43,12 @@ export function AppShell({ member, children }: { member: Member; children: React
   const profileHref = member.role === "parent" ? `/parent/family/${member.id}` : "/child/profile";
 
   const items = navFor(member.role);
+  const hrefs = items.map((i) => i.href);
   const primary = mobilePrimary(member.role);
   const bottom = items.filter((i) => primary.includes(i.href));
   const overflow = items.filter((i) => !primary.includes(i.href));
   const countFor = (i: NavItem) => (member.role === "parent" && i.badge ? counts[i.badge] : 0);
-  const moreActive = overflow.some((i) => isActive(pathname, i.href));
+  const moreActive = overflow.some((i) => isActive(pathname, i.href, hrefs));
 
   return (
     <div className="min-h-dvh md:flex">
@@ -49,7 +59,7 @@ export function AppShell({ member, children }: { member: Member; children: React
         </Link>
         <nav aria-label="Main" className="flex flex-1 flex-col gap-1 overflow-y-auto">
           {items.map((i) => {
-            const active = isActive(pathname, i.href);
+            const active = isActive(pathname, i.href, hrefs);
             return (
               <Link
                 key={i.href}
@@ -97,12 +107,12 @@ export function AppShell({ member, children }: { member: Member; children: React
         {/* mobile bottom bar */}
         <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 grid border-t border-line bg-indigo-950/90 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden" style={{ gridTemplateColumns: `repeat(${bottom.length + (overflow.length ? 1 : 0)}, minmax(0, 1fr))` }}>
           {bottom.map((i) => {
-            const active = isActive(pathname, i.href);
+            const active = isActive(pathname, i.href, hrefs);
             const n = countFor(i);
             return (
               <Link key={i.href} href={i.href} aria-current={active ? "page" : undefined} className={cn("relative flex min-h-14 flex-col items-center justify-center gap-0.5 text-[0.7rem] font-semibold", active ? "text-forest-900" : "text-ink-muted")}>
                 <span aria-hidden className={cn("rounded-full px-3 py-0.5 text-lg", active && "bg-sun-100")}>{i.icon}</span>
-                {i.label}
+                {i.short ?? i.label}
                 {n > 0 && <span className="absolute right-[22%] top-1 rounded-full bg-gold-500 px-1.5 text-[0.65rem] font-bold text-indigo-900" aria-label={`${n} waiting`}>{n}</span>}
               </Link>
             );
